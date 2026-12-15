@@ -1,7 +1,12 @@
 # Keycloak (Quarkus 21.x.x)  Phone Provider
+
+> **Community Continuation Notice**
+> This repository is an actively maintained community fork of [original-owner/project-name](https://github.com/original-owner/project-name), originally created by **[Original Author Name]**. Because the upstream repository has been inactive since [Year], this fork continues maintenance, bug fixes, and compatibility updates. All original work remains credited to its respective authors under the [License Name](LICENSE) license.
+
 ![Build Status](https://github.com/cooperlyt/keycloak-phone-provider/actions/workflows/compile-and-liveness-check.yml/badge.svg)
 ![ci](https://github.com/cooperlyt/keycloak-phone-provider/actions/workflows/ci-keycloak20.yml/badge.svg)
 ![ci](https://github.com/cooperlyt/keycloak-phone-provider/actions/workflows/ci-keycloak21.yml/badge.svg)
+
  + Phone support like e-mail
  + One Time Password (OTP) by phone
  + Login by phone
