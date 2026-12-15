@@ -14,7 +14,7 @@ services:
   #      TZ: Asia/Shanghai
 
   keycloak:
-    image: topekpro/keycloak:25.0.6_phone-2.4.1-snapshot
+    image: topekpro/keycloak:25.0.6_phone-2.4.2-snapshot
     #    restart: always
     ports:
       - 8080:8080
