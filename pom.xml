@@ -10,8 +10,8 @@
     <version>2.4.1-snapshot</version>
 
     <name>keycloak-phone-provider</name>
-    <description>keycloak phone support.</description>
-    <url>https://github.com/cooperlyt/keycloak-phone-provider</url>
+    <description>Keycloak phone authentication and SMS/OTP support (forked and maintained by Your Name).</description>
+    <url>https://github.com/topekpro/keycloak-phone-provider-fork</url>
 
     <licenses>
         <license>
@@ -23,20 +23,20 @@
 
     <scm>
         <tag>${project.version}</tag>
-        <connection>scm:git@github.com:cooperlyt/keycloak-phone-provider.git</connection>
-        <developerConnection>scm:git@github.com:cooperlyt/keycloak-phone-provider.git</developerConnection>
-        <url>https://github.com/cooperlyt/keycloak-phone-provider</url>
+        <connection>scm:git:https://github.com/topekpro/keycloak-phone-provider-fork.git</connection>
+        <developerConnection>scm:git:ssh://git@github.com/topekpro/keycloak-phone-provider-fork.git</developerConnection>
+        <url>https://github.com/topekpro/keycloak-phone-provider-fork</url>
     </scm>
 
     <developers>
         <developer>
-            <id>cooperlyt</id>
-            <name>cooper lee</name>
-            <email>lyt3131@163.com</email>
-            <organization>https://cooperlyt.github.io</organization>
-            <timezone>+8</timezone>
+            <id>topekpro</id>
+            <name>Taufik Hidayat</name>
+            <email>topekpro2000@gmail.com</email>
+            <organization>https://github.com/topekpro</organization>
+            <timezone>+7</timezone>
             <roles>
-                <role>Developer</role>
+                <role>Maintainer</role>
             </roles>
         </developer>
     </developers>
@@ -45,6 +45,7 @@
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <maven.compiler.source>21</maven.compiler.source>
         <maven.compiler.target>21</maven.compiler.target>
+        <maven.compiler.release>21</maven.compiler.release>
         <java.version>21</java.version>
         <version.keycloak>25.0.6</version.keycloak>
         <version.lombok>1.18.34</version.lombok>
@@ -53,8 +54,8 @@
     <distributionManagement>
         <repository>
             <id>github</id>
-            <name>GitHub OWNER Apache Maven Packages</name>
-            <url>https://maven.pkg.github.com/cooperlyt/keycloak-phone-provider</url>
+            <name>GitHub Packages</name>
+            <url>https://maven.pkg.github.com/topekpro/keycloak-phone-provider-fork</url>
         </repository>
     </distributionManagement>
 

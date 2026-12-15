@@ -12,8 +12,6 @@ import com.google.i18n.phonenumbers.*;
 import com.google.i18n.phonenumbers.PhoneNumberUtil.PhoneNumberFormat;
 
 import jakarta.validation.constraints.NotNull;
-import org.keycloak.utils.StringUtil;
-
 import java.util.*;
 import java.util.function.Predicate;
 import java.util.regex.Pattern;
@@ -42,8 +40,8 @@ public class Utils {
             }
         }
 
-        return numbers.stream().flatMap(number -> userProvider
-                .searchForUserByUserAttributeStream(realm, "phoneNumber", number))
+        return numbers.stream()
+                .flatMap(number -> userProvider.searchForUserByUserAttributeStream(realm, "phoneNumber", number))
                 .max((u1, u2) -> {
                     var result = comparatorAttributesAnyMatch(u1, u2, "phoneNumberVerified", "true"::equals);
                     if (result == 0) {
@@ -62,8 +60,8 @@ public class Utils {
     // .max(comparatorUser());
     // }
 
-    private static int comparatorAttributesAnyMatch(UserModel user1, UserModel user2,
-            String attribute, Predicate<? super String> predicate) {
+    private static int comparatorAttributesAnyMatch(UserModel user1, UserModel user2, String attribute,
+            Predicate<? super String> predicate) {
         return Boolean.compare(user1.getAttributeStream(attribute).anyMatch(predicate),
                 user2.getAttributeStream(attribute).anyMatch(predicate));
     }
@@ -78,11 +76,8 @@ public class Utils {
 
     private static String defaultRegion(KeycloakSession session) {
         var defaultRegion = session.getProvider(PhoneProvider.class).defaultPhoneRegion();
-        return defaultRegion
-                .orElseGet(() -> OptionalUtils.ofBlank(session.getContext().getRealm().getDefaultLocale())
-                    .flatMap(Utils::localeToCountry)
-                    .orElseGet(() -> Locale.getDefault().getCountry())
-                );
+        return defaultRegion.orElseGet(() -> OptionalUtils.ofBlank(session.getContext().getRealm().getDefaultLocale())
+                .flatMap(Utils::localeToCountry).orElseGet(() -> Locale.getDefault().getCountry()));
     }
 
     /**
@@ -100,7 +95,6 @@ public class Utils {
 
         logger.info(String.format("default region '%s' will be used", defaultRegion));
 
-
         try {
             var parsedNumber = phoneNumberUtil.parse(resultPhoneNumber, defaultRegion);
             if (provider.validPhoneNumber() && !phoneNumberUtil.isValidNumber(parsedNumber)) {
@@ -112,15 +106,12 @@ public class Utils {
 
             var canonicalizeFormat = provider.canonicalizePhoneNumber();
             try {
-                resultPhoneNumber = canonicalizeFormat
-                        .map(PhoneNumberFormat::valueOf)
-                        .map(format -> phoneNumberUtil.format(parsedNumber, format))
-                        .orElse(resultPhoneNumber);
+                resultPhoneNumber = canonicalizeFormat.map(PhoneNumberFormat::valueOf)
+                        .map(format -> phoneNumberUtil.format(parsedNumber, format)).orElse(resultPhoneNumber);
             } catch (RuntimeException e) {
                 logger.warn(String.format(
                         "canonicalize format param error! '%s' is not in supported list: %s, E164 Will be used.",
-                        Arrays.toString(PhoneNumberFormat.values()),
-                        canonicalizeFormat.orElse("")), e);
+                        Arrays.toString(PhoneNumberFormat.values()), canonicalizeFormat.orElse("")), e);
                 resultPhoneNumber = phoneNumberUtil.format(parsedNumber, PhoneNumberFormat.E164);
             }
 

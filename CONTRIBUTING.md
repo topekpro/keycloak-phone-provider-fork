@@ -7,7 +7,7 @@ Thank you for helping keep this project alive!
 - Include your OS/runtime version, steps to reproduce, and expected vs. actual behavior.
 
 ## Submitting Pull Requests
-1. Fork this repository and create a feature or fix branch from `main`.
+1. Fork this repository and create a feature or fix branch from `master`.
 2. Keep pull requests focused on a single bug fix or enhancement.
 3. Ensure existing tests pass and add tests for new behavior where applicable.
 4. Update `README.md` or inline documentation if your change alters public behavior.

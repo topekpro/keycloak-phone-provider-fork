@@ -1,11 +1,9 @@
 # Keycloak (Quarkus 25.x.x)  Phone Provider - Bate
 
 > **Community Continuation Notice**
-> This repository is an actively maintained community fork of [original-owner/project-name](https://github.com/original-owner/project-name), originally created by **[Original Author Name]**. Because the upstream repository has been inactive since [Year], this fork continues maintenance, bug fixes, and compatibility updates. All original work remains credited to its respective authors under the [License Name](LICENSE) license.
+> This repository is an actively maintained community fork of [cooperlyt/keycloak-phone-provider](https://github.com/cooperlyt/keycloak-phone-provider), originally created by **[Cooper Lee](https://github.com/cooperlyt)**. Because the upstream repository has been inactive since [2024], this fork continues maintenance, bug fixes, and compatibility updates. All original work remains credited to its respective authors under the [MIT](LICENSE) license.
 
-![Build Status](https://github.com/cooperlyt/keycloak-phone-provider/actions/workflows/compile-and-liveness-check.yml/badge.svg)
-![ci](https://github.com/cooperlyt/keycloak-phone-provider/actions/workflows/ci-keycloak20.yml/badge.svg)
-![ci](https://github.com/cooperlyt/keycloak-phone-provider/actions/workflows/ci-keycloak21.yml/badge.svg)
+![Build Status](https://github.com/topekpro/keycloak-phone-provider-fork/actions/workflows/compile-and-liveness-check.yml/badge.svg)
 
  + Phone support like e-mail
  + One Time Password (OTP) by phone
@@ -31,6 +29,7 @@ Currently, there are implementations for:
 + YunTongXun SMS
 + Bulk SMS
 + Two Factor
++ Whatsapp
 
 More services can be added with ease due to the modularity of the code.  In fact, nothing would stop you from implementing a
 sender of TTS calls or WhatsApp messages.
@@ -46,46 +45,20 @@ This is what you can do for now:
   + Register only phone (username is phone number)
   + Register add user attribute with `redirect_uri` params
 
-## Features
-
-### New in Version 2.3.3
-+ Add `Condition - phone provided` [#46](https://github.com/cooperlyt/keycloak-phone-provider/issues/46)
-
-### New in Version 2.3.2
-+ fix phone login form display error!
-
-### New in Version 2.3.1
-+ Canonicalize phone numbers using [Google's libphonenumbers](https://github.com/google/libphonenumber) 
-+ Valid phone number using [Google's libphonenumbers](https://github.com/google/libphonenumber)
-+ Cli param `number-regx` rename to `number-regex`, and match regex at after canonicalize phone number
-+ Fixed Bug [#40 OTP Cookie bypass](https://github.com/cooperlyt/keycloak-phone-provider/issues/40)
-+ Remove OTP setting `Cookie Max Age` and add cli param otp-expires
-+ Refactor OTP , only use Credential's phone number (The certificate's phone number comes from Required action `Configure OTP over SMS` or setting `Create OTP Credential` in user registration  ), Regardless of the user's phone number
-+ Cli param `hour-maximum` rename to `target-hour-maximum`
-+ Add cli param `source-hour-maximum`
-
-Migration: 
-+ Set cli param `canonicalize-phone-numbers` is "" or `compatible` is true , because in old user data phone number is not canonicalize.
-+ Change `number-regx` to `number-regex` and change regex match after canonicalize phone number
-    
-
-### New in Version 2.2.2
-+ fix phone number as username bug [#24](https://github.com/cooperlyt/keycloak-phone-provider/issues/24)
-
-
-
 ## Compatibility
 
-This was initially developed using Quarkus Keycloak as baseline.  Wildfily keycloak is not supported
-anymore and I did not test user storage beyond Kerberos or LDAP. I may try to help you but I cannot guarantee.
+- **Baseline:** Keycloak **25.x.x** (Quarkus distribution).
+- **WildFly / Legacy Keycloak:** Legacy WildFly-based Keycloak is no longer supported.
+- **User Storage:** Only standard realm users, LDAP, and Kerberos have been tested; other custom or federated user storage providers are untested.
+- **Support:** Best-effort assistance only, with no guarantees.
 
 ## Usage
 
 ### **Installing:**
 
 + Docker
-  1. docker image is [coopersoft/keycloak:21.0.2_phone-2.3.3](https://hub.docker.com/repository/docker/coopersoft/keycloak)
-  2. for examples  [docker-compose.yml](https://raw.githubusercontent.com/cooper-lyt/keycloak-phone-provider/master/examples/docker-compose.yml)
+  1. docker image is [topekpro/keycloak:25.0.6_phone-2.4.1](https://hub.docker.com/repositories/topekpro)
+  2. for examples  [docker-compose.yml](https://raw.githubusercontent.com/topekpro/keycloak-phone-provider-fork/master/examples/docker-compose.yml)
   3. run as `docker-compose up` , [docker-compose](https://docs.docker.com/compose/) is required!
 
 If you want to build the project, simply run  `examples/docker-build.sh` after cloning the repository.
@@ -106,7 +79,8 @@ If you want to build the project, simply run  `examples/docker-build.sh` after c
     `keycloak-sms-provider-cloopen`  
     `keycloak-sms-provider-yunxin`  
     `keycloak-sms-provider-aliyun`  
-    `keycloak-sms-provider-tencent`  
+    `keycloak-sms-provider-tencent`
+    `keycloak-sms-provider-whatsapp`
 
 + Local
   1. local keycloak installed: copy the `target\providers` to keycloak home directory
@@ -182,7 +156,7 @@ Tip:
   If Realm parameter `Email as username` is true, then config `Phone number as username` and `hide email` is invalid!  
   If parameter `duplicate-phone` is true then `Phone number as username` is invalid!
 
-![Registration with phone](https://github.com/cooper-lyt/keycloak-phone-provider/raw/master/examples/document/a0.png)
+![Registration with phone](https://github.com/topekpro/keycloak-phone-provider-fork/raw/master/examples/document/a0.png)
 
 
 Registration URL:
@@ -201,7 +175,7 @@ Set Login Theme as `phone`
 Set Bind `Browser with phone` to `Browser flow`
 On the `Authentication` page, bind `Browser with phone` to `Browser flow`
 
-![Login By phone](https://github.com/cooper-lyt/keycloak-phone-provider/raw/master/examples/document/e0.jpg)
+![Login By phone](https://github.com/topekpro/keycloak-phone-provider-fork/raw/master/examples/document/e0.jpg)
 
 
 ### **2FA by Phone OTP**
@@ -215,7 +189,7 @@ On the `Authentication` page, bind `Browser with phone` to `Browser flow`
 
 
 
-![OTP](https://github.com/cooper-lyt/keycloak-phone-provider/raw/master/examples/document/b0.jpg)
+![OTP](https://github.com/topekpro/keycloak-phone-provider-fork/raw/master/examples/document/b0.jpg)
 
 ### **Only use phone login or get Access token use endpoints:**
 
@@ -229,10 +203,10 @@ Under `Authentication` > `Flows`:
 Under `Clients` > `$YOUR_CLIENT` > `Advanced ` > `Authentication Flow Overrides`
 Bind `Direct Grant Flow` to `Direct grant with phone`
 
-![Setting](https://github.com/cooper-lyt/keycloak-phone-provider/raw/master/examples/document/c0.jpg)
+![Setting](https://github.com/topekpro/keycloak-phone-provider-fork/raw/master/examples/document/c0.jpg)
 
 Either Phone/Otp or Username/Password :
-![Setting](https://github.com/cooper-lyt/keycloak-phone-provider/raw/master/examples/document/f0.png)
+![Setting](https://github.com/topekpro/keycloak-phone-provider-fork/raw/master/examples/document/f0.png)
 
 [Android client example](https://github.com/cooperlyt/KeycloakPhoneClient)
 ### **Everybody phone number( if not exists create user by phone number) get Access token use endpoints:**
@@ -275,7 +249,7 @@ Under `Authentication` > `Flows`:
 
 Set Bind `Reset credentials with phone` to `Reset credentials flow`
 
-![Authentication setting](https://github.com/cooper-lyt/keycloak-phone-provider/raw/master/examples/document/d0.jpg)
+![Authentication setting](https://github.com/topekpro/keycloak-phone-provider-fork/raw/master/examples/document/d0.jpg)
 
 ## **Conditional**
  `Condition - phone provided` 

@@ -1,30 +1,24 @@
-version: '3'
 services:
-
-
-#  database:
-#    image: coopersoft/mariadb-min:v1
-##    restart: always
-#    ports:
-#      - "3306:3306"
-#    volumes:
-#      - "/home/data/db:/var/lib/mysql"
-#    environment:
-#      MYSQL_ROOT_PASSWORD: p0stgr@s
-#      MYSQL_DATABASE: keycloak
-#      MYSQL_USER: keycloak
-#      MYSQL_PASSWORD: k@ycl0ck
-#      TZ: Asia/Shanghai
-
-
-
-
+  #  database:
+  #    image: coopersoft/mariadb-min:v1
+  ##    restart: always
+  #    ports:
+  #      - "3306:3306"
+  #    volumes:
+  #      - "/home/data/db:/var/lib/mysql"
+  #    environment:
+  #      MYSQL_ROOT_PASSWORD: p0stgr@s
+  #      MYSQL_DATABASE: keycloak
+  #      MYSQL_USER: keycloak
+  #      MYSQL_PASSWORD: k@ycl0ck
+  #      TZ: Asia/Shanghai
 
   keycloak:
-    image: coopersoft/keycloak:25.0.2_phone-2.4.1-snapshot
+    image: topekpro/keycloak:25.0.6_phone-2.4.1-snapshot
     #    restart: always
     ports:
       - 8080:8080
+      - 9000:9000
     command:
       - start-dev
       - --spi-phone-default-service=dummy
@@ -32,17 +26,17 @@ services:
       KEYCLOAK_ADMIN: admin
       KEYCLOAK_ADMIN_PASSWORD: admin
       KC_HEALTH_ENABLED: true
-#      KC_PROXY: edge
-#      DB_VENDOR: mariadb
-#      DB_ADDR: database
-#      DB_DATABASE: keycloak
-#      DB_USER: keycloak
-#      DB_PASSWORD: k@ycl0ck
-#      DB_PORT: 3306
-#    links:
-#      - database:database
-#    depends_on:
-#      - database
+  #      KC_PROXY: edge
+  #      DB_VENDOR: mariadb
+  #      DB_ADDR: database
+  #      DB_DATABASE: keycloak
+  #      DB_USER: keycloak
+  #      DB_PASSWORD: k@ycl0ck
+  #      DB_PORT: 3306
+  #    links:
+  #      - database:database
+  #    depends_on:
+  #      - database
 
   healthcheck:
     image: curlimages/curl:latest
@@ -50,11 +44,11 @@ services:
       - "sh"
       - "-c"
       - >
-          while true; do
-            sleep 3600;
-          done
+        while true; do
+          sleep 3600;
+        done
     healthcheck:
-      test: [ "CMD", "curl", "-f", "http://keycloak:8080/health" ]
+      test: [ "CMD", "curl", "-f", "http://keycloak:9000/health" ]
       interval: 10s
       timeout: 60s
       retries: 5
