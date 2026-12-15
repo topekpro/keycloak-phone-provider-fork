@@ -1,4 +1,4 @@
-# Keycloak (Quarkus 21.x.x)  Phone Provider
+# Keycloak (Quarkus 25.x.x)  Phone Provider - Bate
 
 > **Community Continuation Notice**
 > This repository is an actively maintained community fork of [original-owner/project-name](https://github.com/original-owner/project-name), originally created by **[Original Author Name]**. Because the upstream repository has been inactive since [Year], this fork continues maintenance, bug fixes, and compatibility updates. All original work remains credited to its respective authors under the [License Name](LICENSE) license.
@@ -13,6 +13,7 @@
  + Register with phone
  + Authentication by phone
  + Reset password by phone
+ + WeiXin APP Grant
 
 sms
 voice
@@ -28,6 +29,8 @@ Currently, there are implementations for:
 + TotalVoice
 + Twilio,
 + YunTongXun SMS
++ Bulk SMS
++ Two Factor
 
 More services can be added with ease due to the modularity of the code.  In fact, nothing would stop you from implementing a
 sender of TTS calls or WhatsApp messages.
@@ -281,6 +284,20 @@ Set Bind `Reset credentials with phone` to `Reset credentials flow`
 + `Update Phone Number` update user's phone number on next login.
 + `Configure OTP over SMS` update OTP Credential's phone number on next login.
 
+## ** WeiXin APP Grant
+
+Under `Authentication` > `Flows`:
++ Copy the `Direct Grant` flow to `Direct grant weixin app ` flow
++ Click on `Actions` > `Add step` on the `WX APP auth` line and move to first
++ Delete or disable other
+
+Under `Clients` > `$YOUR_CLIENT` > `Advanced` > `Authentication Flow Overrides`
+Set Direct Grant Flow to `Direct grant weixin app`
+
+
++ `POST /realms/{realmName}/protocol/openid-connect/token`
+  `Content-Type: application/x-www-form-urlencoded`
+  `grant_type=password&code=$CODE&client_id=$CLIENT_ID&client_secret=$CLIENT_SECRECT`
 
 
 **Phone one key login**
